@@ -29,7 +29,7 @@ export const projects: Project[] = [
   {
     id: 'designdeck', title: 'From a brief to an editable presentation.',
     category: 'Generative AI · Document engineering', organization: 'Square Yards',
-    kind: 'Employer project', status: 'Pre-release', visual: 'slides',
+    kind: 'Employer project', status: 'Live', visual: 'slides',
     description: 'DesignDeck connects LLM-authored markup, validated slide documents, and an editor that carries the layout through to export.',
     problem: 'Generated presentations need a dependable document structure that can be edited and exported—not just a picture of a slide.',
     contributions: [
@@ -43,8 +43,9 @@ export const projects: Project[] = [
       { title: 'Edit', detail: 'Use the document in a Next.js / ProseMirror editing workflow.' },
       { title: 'Export', detail: 'Measure browser geometry and compile presentation elements.' },
     ],
-    limitations: 'Pre-release work. Editable export has format-specific limitations; no universal fidelity or generation-speed guarantee is claimed.',
+    limitations: 'Editable export has format-specific limitations; no universal fidelity or generation-speed guarantee is claimed.',
     stack: ['TypeScript', 'Next.js', 'ProseMirror', 'Express', 'PPTX / PDF'],
+    demo: 'https://www.designesto.ai/designdeck',
   },
   {
     id: 'spatial', title: 'Making floor plans readable to software.',
