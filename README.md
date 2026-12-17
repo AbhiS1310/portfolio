@@ -16,7 +16,7 @@ Use Node.js 20.9 or newer. Install dependencies with `npm ci`, then run `npm run
 - `PRODUCT.md` and `DESIGN.md`: approved product facts and design system.
 - `.impeccable/design.json`: design-system component previews and supplementary tokens.
 
-Keep claims tied to supporting evidence. DesignDeck is pre-release; floor-plan generation is experimental. Employer projects have no public repository links. Personal projects link to their actual repositories. The resume link remains the existing Google Drive URL; replace it only when an updated PDF is available.
+Keep claims tied to supporting evidence. DesignDeck is live; floor-plan generation is experimental. Employer projects have no public repository links. Personal projects link to their actual repositories. The resume link remains the existing Google Drive URL; replace it only when an updated PDF is available.
 
 ## Checks and static export
 

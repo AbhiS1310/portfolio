@@ -39,14 +39,14 @@ typography:
     lineHeight: 1.7
   project-body:
     fontFamily: "Manrope, sans-serif"
-    fontSize: "13px"
+    fontSize: "16px"
     lineHeight: 1.7
   emphasis:
     fontFamily: "Georgia, serif"
     fontWeight: 400
   navigation:
     fontFamily: "Manrope, sans-serif"
-    fontSize: "13px"
+    fontSize: "14px"
     fontWeight: 600
 rounded:
   control: "7px"

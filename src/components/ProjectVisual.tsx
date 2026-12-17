@@ -1,10 +1,19 @@
+import Image from 'next/image';
 import type { Project } from '@/data/portfolio';
 
 export function ProjectVisual({ project }: { project: Project }) {
   const v = project.visual;
+  if (project.video) return (
+    <figure className={'project-visual project-still visual-' + v}>
+      <Image src={project.video.still} alt={project.video.stillAlt} width={1280} height={720} />
+      <figcaption>Product screenshot</figcaption>
+    </figure>
+  );
+  // Single-row diagrams only use the middle band of the canvas.
+  const singleRow = v === 'prediction' || v === 'documents' || v === 'voice' || v === 'retrieval';
   return (
     <figure className={'project-visual visual-' + v}>
-      <svg viewBox="0 0 480 300" fill="none" fontSize={11} role="img" aria-label={project.category + ' — conceptual architecture illustration'}>
+      <svg viewBox={singleRow ? '0 80 480 160' : '0 0 480 300'} fill="none" fontSize={13} role="img" aria-label={project.category + ' — conceptual architecture illustration'}>
         <defs>
           <marker id={'arrow-' + project.id} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="currentColor" /></marker>
         </defs>
@@ -42,16 +51,16 @@ export function ProjectVisual({ project }: { project: Project }) {
           </> : null}
           {v === 'prediction' ? <path d="M213 176L226 156L239 164L252 134L267 123" stroke="white" strokeWidth="2.5" /> : v === 'voice' ? <path d="M214 150H220L225 131L231 170L237 119L243 181L249 138L255 160L261 150H267" stroke="white" strokeWidth="2" /> : v === 'documents' ? <>
             <path d="M222 125H252L260 133V177H222Z" stroke="white" strokeWidth="2" /><path d="M230 143H252M230 152H252M230 161H244" stroke="white" strokeWidth="1.5" />
-          </> : <>
+          </> : v === 'retrieval' ? <>
             <circle cx="237" cy="146" r="16" stroke="white" strokeWidth="2" /><path d="M249 159L262 172" stroke="white" strokeWidth="2" />
-          </>}
+          </> : null}
           {v === 'agents' && <text x="240" y="155" textAnchor="middle" fill="white">Coordinator</text>}
           <text x="80" y="155" textAnchor="middle">{v === 'prediction' ? 'Features' : v === 'documents' ? 'Document' : v === 'voice' ? 'Speech' : v === 'agents' ? 'Request' : 'Question'}</text>
           <text x="400" y="155" textAnchor="middle">{v === 'prediction' ? 'Estimate' : v === 'documents' ? 'JSON' : v === 'voice' ? 'Calendar' : v === 'agents' ? 'Tools' : 'Context'}</text>
-          <text x="240" y="223" textAnchor="middle" fill="#59646a">{v === 'prediction' ? 'Train · evaluate · serve' : v === 'documents' ? 'Extract · compare · review' : v === 'voice' ? 'Listen · reason · respond' : v === 'agents' ? 'Context-aware orchestration' : 'Retrieve · rerank · generate'}</text>
+          <text x="240" y={v === 'agents' ? 278 : 223} textAnchor="middle" fill="#59646a">{v === 'prediction' ? 'Train · evaluate · serve' : v === 'documents' ? 'Extract · compare · review' : v === 'voice' ? 'Listen · reason · respond' : v === 'agents' ? 'Route · call tools · respond' : 'Retrieve · rerank · generate'}</text>
         </>}
       </svg>
-      <figcaption>Conceptual illustration · {project.visual === 'slides' ? 'Document to presentation' : project.visual === 'spatial' ? 'Vision meets geometry' : 'Workflow architecture'}</figcaption>
+      <figcaption>Conceptual illustration · {project.visual === 'slides' ? 'Slide layout' : project.visual === 'spatial' ? 'Floor plan with directional zones' : 'Workflow'}</figcaption>
     </figure>
   );
 }

@@ -11,15 +11,17 @@ const manrope = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL('https://abhis1310.github.io'),
   title: 'Abhishek Chaudhary — AI/ML Engineer',
-  description: 'Selected work in agentic AI, multimodal document intelligence, predictive modeling, and AI product engineering by Abhishek Chaudhary.',
+  description: 'Abhishek Chaudhary is an AI/ML Engineer in Gurugram, India, building LLM agents, document and floor-plan analysis, and machine learning services.',
   authors: [{ name: 'Abhishek Chaudhary' }],
   alternates: { canonical: '/portfolio/' },
   openGraph: {
     title: 'Abhishek Chaudhary — AI/ML Engineer',
-    description: 'From models to useful products. Explore selected AI/ML work, experience, and engineering contributions.',
+    description: 'AI/ML Engineer building LLM agents, document and floor-plan analysis, and machine learning services. See projects and experience.',
     type: 'website',
     url: '/portfolio/',
+    images: [{ url: '/portfolio/og.png', width: 1200, height: 630, alt: 'Abhishek Chaudhary, AI/ML Engineer. I turn AI models into software people can use.' }],
   },
+  twitter: { card: 'summary_large_image' },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
